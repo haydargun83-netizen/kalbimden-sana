@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalbimden Sana ❤️</title>
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(ellipse,#651438,#19071e);
+ color:white;
+ font-family:Georgia,serif;
+ display:grid;
+ place-items:center;
+ text-align:center;
+ overflow-x:hidden;
+}
+.card {
+ position:relative;
+ z-index:2;
+ width:90%;
+ max-width:480px;
+ padding:30px 20px;
+ border:1px solid #ff9fba;
+ border-radius:30px;
+ background:#ffffff12;
+ box-shadow:0 0 50px #ff377655;
+}
+.heart {
+ font-size:85px;
+ animation:beat 1.2s infinite;
+}
+@keyframes beat {
+ 50% {transform:scale(1.2)}
+}
+button {
+ border:0;
+ border-radius:30px;
+ padding:16px 28px;
+ background:linear-gradient(45deg,#d4145a,#ff648b);
+ color:white;
+ font-size:18px;
+ cursor:pointer;
+ box-shadow:0 0 25px #ff427d88;
+}
+p {font-size:20px;line-height:1.6}
+h1 {color:#ffc1d5}
+#message {display:none}
+.roses {
+ font-size:45px;
+ animation:bloom 2s ease both;
+}
+@keyframes bloom {
+ from {transform:scale(0)}
+ to {transform:scale(1)}
+}
+.line {
+ opacity:0;
+ animation:appear 2s forwards;
+}
+@keyframes appear {
+ to {opacity:1;transform:translateY(0)}
+}
+.particle {
+ position:fixed;
+ bottom:-60px;
+ pointer-events:none;
+ animation:floatUp linear forwards;
+ z-index:1;
+}
+@keyframes floatUp {
+ to {
+ transform:translateY(-120vh) rotate(360deg);
+ opacity:0;
+ }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+ <div class="heart">❤️</div>
+
+ <div id="intro">
+ <h1>Sevgilime...</h1>
+ <p>Kalbimden sana küçük bir mektup var.</p>
+ <button onclick="openLetter()">
+ 💌 Mektubumu Aç
+ </button>
+ </div>
+
+ <div id="message">
+ <div class="roses">🌹🌹🌹</div>
+ <h1 class="line">Özür dilerim, aşkım.</h1>
+
+ <p class="line" style="animation-delay:1s">
+ Bugün seni kırdım.<br>
+ Gerçekten çok özür dilerim.
+ </p>
+
+ <p class="line" style="animation-delay:3s">
+ Sen benim için çok değerlisin.
+ Seni üzmek istemezdim.
+ </p>
+
+ <p class="line" style="animation-delay:5s">
+ Sevgimi sadece sözlerimle değil,
+ davranışlarımla da göstermek istiyorum.
+ </p>
+
+ <h1 class="line" style="animation-delay:7s">
+ Seni çok seviyorum! ❤️
+ </h1>
+
+ <p class="line" style="animation-delay:8s">
+ İyi ki hayatımdasın, sevgilim.
+ </p>
+
+ <button onclick="loveRain()">
+ ❤️ Sana Kocaman Bir Sarılma
+ </button>
+ <p id="final"></p>
+ </div>
+</div>
+
+<script>
+function particle(){
+ const el=document.createElement("div");
+ el.className="particle";
+ const symbols=["❤️","💕","🌹","💖","✨","💗"];
+ el.textContent=symbols[
+ Math.floor(Math.random()*symbols.length)
+ ];
+ el.style.left=Math.random()*95+"vw";
+ el.style.fontSize=18+Math.random()*32+"px";
+ el.style.animationDuration=4+Math.random()*5+"s";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),10000);
+}
+
+setInterval(particle,350);
+
+function openLetter(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("message").style.display="block";
+ for(let i=0;i<35;i++){
+ setTimeout(particle,i*70);
+ }
+}
+
+function loveRain(){
+ document.getElementById("final").textContent=
+ "Bütün kalbimle seni seviyorum! ❤️";
+ for(let i=0;i<80;i++){
+ setTimeout(particle,i*45);
+ }
+}
+</script>
+
+</body>
+</html>
